@@ -1,0 +1,31 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "followup-pinboard",
+  "version": "0.1.0",
+  "description": "在当前 Codex 会话的右侧栏挂起关键追问、回答快照和备注。",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "追问挂板",
+        "shortDescription": "把重要追问挂到当前会话右侧栏",
+        "longDescription": "在当前 Codex 会话的右侧栏保存独立的追问与回答快照，并可为每张卡片添加备注。卡片按会话隔离，只保存在本机，不会自动进入后续对话上下文。",
+        "category": "Productivity",
+        "capabilities": [
+          "Interactive",
+          "Read",
+          "Write"
+        ],
+        "logo": "./assets/icon.svg",
+        "composerIcon": "./assets/icon.svg",
+        "brandColor": "#3377FF",
+        "defaultPrompt": [
+          "把刚才这条追问和回答挂到当前会话，并备注：重点是比较成本和维护难度。"
+        ],
+        "developerName": "Followup Pinboard Contributors"
+      }
+    }
+  },
+  "author": {
+    "name": "Followup Pinboard Contributors"
+  }
+}
