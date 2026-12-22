@@ -1,0 +1,7 @@
+interface:
+  display_name: "追问挂板"
+  short_description: "在当前 Codex 会话右侧栏挂起关键追问、回答快照和备注，方便后续查看"
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.svg"
+  brand_color: "#3377FF"
+  default_prompt: "使用 $followup-pinboard 把这条追问和回答挂到当前会话侧栏。"
