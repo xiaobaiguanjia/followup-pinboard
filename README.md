@@ -4,6 +4,8 @@
 
 ![追问挂板图标](plugins/followup-pinboard/assets/icon.svg)
 
+本项目是独立开源项目，与 OpenAI 没有隶属、合作或背书关系。
+
 ## 能做什么
 
 - 把整段或选中的问答保存为独立卡片。
@@ -33,7 +35,7 @@
 当前首版支持 Codex/ChatGPT Windows 桌面版和本机保存的会话。
 
 ```powershell
-git clone https://github.com/<你的账号>/followup-pinboard.git
+git clone https://github.com/xiaobaiguanjia/followup-pinboard.git
 Set-Location .\followup-pinboard
 powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1
 ```
@@ -43,7 +45,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1
 也可以把 GitHub 仓库直接添加为 Codex 插件来源：
 
 ```powershell
-codex plugin marketplace add https://github.com/<你的账号>/followup-pinboard
+codex plugin marketplace add https://github.com/xiaobaiguanjia/followup-pinboard
 codex plugin add followup-pinboard --marketplace followup-pinboard-local
 ```
 
