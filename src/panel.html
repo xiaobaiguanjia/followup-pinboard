@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>追问挂板</title>
+    <style>/*__PANEL_CSS__*/</style>
+  </head>
+  <body>
+    <div class="app" id="app" data-state="loading">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48">
+              <rect width="48" height="48" rx="13" fill="currentColor"/>
+              <path d="M14 11h14a4 4 0 0 1 4 4v22l-8-6-7 6V15a4 4 0 0 1 4-4h-7Z" fill="#fff"/>
+              <path d="M18 18h10M18 23h7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="34" cy="12" r="6" fill="#FFC857" stroke="#fff" stroke-width="2"/>
+            </svg>
+          </div>
+          <div>
+            <h1>追问挂板</h1>
+            <p id="threadLabel">正在连接当前会话…</p>
+          </div>
+        </div>
+        <button class="btn btn-primary" id="newButton" type="button">＋ 新建</button>
+      </header>
+
+      <section class="search-row" aria-label="搜索当前会话">
+        <label class="search-box">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.5"></circle>
+            <path d="m16 16 4 4"></path>
+          </svg>
+          <input id="searchInput" type="search" autocomplete="off" placeholder="搜索标题、原文或备注">
+        </label>
+        <span class="count" id="count">0 张</span>
+      </section>
+
+      <section class="editor" id="editor" hidden>
+        <div class="editor-head">
+          <div>
+            <strong id="editorTitle">挂起一段讨论</strong>
+            <p>保存的是此刻的原文快照，后续回答不会改动它。</p>
+          </div>
+          <button class="icon-btn" id="closeEditor" type="button" aria-label="关闭编辑区">×</button>
+        </div>
+        <form id="pinForm">
+          <label>
+            <span>标题</span>
+            <input id="titleInput" maxlength="160" placeholder="例如：自建还是购买云服务">
+          </label>
+          <label>
+            <span>原追问 / 选中的上下文</span>
+            <textarea id="questionInput" maxlength="12000" rows="3" placeholder="粘贴原来的追问，或概括它对应的讨论"></textarea>
+          </label>
+          <label>
+            <span>要挂起的回答</span>
+            <textarea id="snapshotInput" maxlength="60000" rows="7" required placeholder="粘贴需要保留的回答段落"></textarea>
+          </label>
+          <label>
+            <span>备注</span>
+            <textarea id="noteInput" maxlength="16000" rows="3" placeholder="为什么保存它，或者它对应什么结论"></textarea>
+          </label>
+          <label>
+            <span>来源标签 <small>可选</small></span>
+            <input id="sourceInput" maxlength="240" placeholder="例如：成本比较 / 第 2 轮讨论">
+          </label>
+          <div class="editor-actions">
+            <button class="btn" id="cancelEditor" type="button">取消</button>
+            <button class="btn btn-primary" id="savePin" type="submit">保存到当前会话</button>
+          </div>
+        </form>
+      </section>
+
+      <div class="notice" id="notice" role="status" hidden></div>
+
+      <main class="pin-list" id="pinList" aria-live="polite">
+        <section class="empty" id="emptyState">
+          <div class="empty-art" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <h2>当前会话还没有挂起内容</h2>
+          <p>点击“新建”粘贴一段问答，或者选中聊天中的回答，对 Codex 说：把这段挂起，并备注……</p>
+        </section>
+      </main>
+
+      <footer>
+        <span>只显示当前会话</span>
+        <span>数据仅保存在本机</span>
+      </footer>
+    </div>
+    <script>/*__PANEL_JS__*/</script>
+  </body>
+</html>
