@@ -1,0 +1,20 @@
+{
+  "name": "followup-pinboard-local",
+  "interface": {
+    "displayName": "追问挂板"
+  },
+  "plugins": [
+    {
+      "name": "followup-pinboard",
+      "source": {
+        "source": "local",
+        "path": "./plugins/followup-pinboard"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
